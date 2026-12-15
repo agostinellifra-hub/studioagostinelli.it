@@ -1,0 +1,160 @@
+/* Scene animate (js/scene.js): palchi di vetro con movimenti a molla, in loop finché sono visibili */
+.scena { --molla: cubic-bezier(.34, 1.56, .64, 1); --morbido: cubic-bezier(.22, 1, .36, 1); margin-top: 28px; max-width: 440px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.sc-palco { position: relative; container-type: inline-size; aspect-ratio: 16 / 10; border-radius: 24px; overflow: hidden; isolation: isolate;
+  background: radial-gradient(120% 90% at 0% 0%, color-mix(in srgb, var(--accento) 22%, transparent), transparent 60%), radial-gradient(90% 80% at 100% 100%, color-mix(in srgb, var(--tema-r, #ffd23f) 26%, transparent), transparent 60%), linear-gradient(160deg, #ffffff, #f2eee9);
+  box-shadow: 0 30px 60px -36px rgba(20, 20, 40, .55), inset 0 0 0 1px rgba(255, 255, 255, .7), 0 0 0 1px rgba(20, 20, 40, .06); }
+.scura .sc-palco { background: radial-gradient(120% 90% at 0% 0%, color-mix(in srgb, var(--accento) 45%, transparent), transparent 60%), radial-gradient(90% 80% at 100% 100%, color-mix(in srgb, var(--tema-r, #ffd23f) 22%, transparent), transparent 60%), linear-gradient(160deg, #26304a, #141a2b); box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .8), inset 0 0 0 1px rgba(255, 255, 255, .12); }
+.sc-palco > * { transition: opacity .45s, filter .45s, transform .45s; }
+.sc-palco.esce > * { opacity: 0; filter: blur(6px); transform: scale(.96); }
+.sc-palco * { animation-fill-mode: both !important; }
+.sc-palco:not(.va) * { animation-play-state: paused !important; }
+.sc-palco.riavvia * { animation: none !important; }
+.sc-spunta { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; vertical-align: -.12em; }
+.sc-spunta path { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.sc-cursore { position: absolute; width: 9cqi; height: 9cqi; fill: #111; stroke: #fff; stroke-width: 1.4; filter: drop-shadow(0 4px 6px rgba(0, 0, 0, .35)); z-index: 3; }
+
+/* ---- carta / clic: card con bottone che diventa spunta, la ricevuta scivola fuori ---- */
+.sc-carta { position: absolute; left: 7%; right: 21%; top: 6%; padding: 5cqi 5.5cqi 6cqi; border-radius: 5cqi; background: rgba(255, 255, 255, .86); backdrop-filter: blur(14px); color: #1b1f2e; box-shadow: 0 18px 40px -20px rgba(20, 20, 50, .6), inset 0 0 0 1px rgba(255, 255, 255, .9); display: grid; gap: 1.2cqi; z-index: 2; animation: sc-entra .7s var(--molla); }
+.sc-carta-testa { display: flex; align-items: center; gap: 2.4cqi; font: 700 3.6cqi/1.1 var(--sans); color: #4b5163; }
+.sc-logo { display: grid; place-items: center; width: 8cqi; height: 8cqi; border-radius: 2.4cqi; background: var(--accento); color: #fff; font: 900 2.8cqi/1 var(--sans); }
+.sc-carta-chi { font-size: 3cqi; color: #7a7f8f; }
+.sc-carta-cifra { font: 900 10cqi/1 var(--sans); letter-spacing: -.04em; animation: sc-pop .6s .25s var(--molla); }
+.sc-bottone { position: relative; display: grid; place-items: center; height: 10cqi; margin-top: 1.5cqi; border-radius: 99px; background: #151a2c; color: #fff; font: 800 3.6cqi/1 var(--sans); overflow: hidden; animation: sc-bottone 4s .2s var(--morbido); }
+.sc-bottone > * { grid-area: 1 / 1; }
+.sc-bot-a { animation: sc-via 4s .2s linear; }
+.sc-giro { width: 5cqi; height: 5cqi; border-radius: 50%; border: .9cqi solid rgba(255, 255, 255, .3); border-top-color: #fff; opacity: 0; animation: sc-giro .7s linear infinite, sc-giro-vis 4s .2s linear; }
+.sc-bot-b { display: flex; align-items: center; gap: 1.4cqi; opacity: 0; animation: sc-esito 4s .2s var(--molla); }
+.sc-bot-b .sc-spunta path { animation: sc-traccia .5s 2.65s var(--morbido); }
+.sc-carta .sc-cursore { right: 6%; bottom: -6%; animation: sc-cursore 4s .2s var(--morbido); }
+.sc-ricevuta { position: absolute; left: 40%; right: 3%; bottom: 3%; padding: 3cqi 4cqi; border-radius: 3.4cqi; border-left: 1.4cqi solid #17a35a; background: #fff; color: #1b1f2e; display: grid; gap: .6cqi; font-size: 3cqi; box-shadow: 0 16px 30px -18px rgba(0, 0, 0, .5); z-index: 4; animation: sc-ricevuta .8s 3.05s var(--molla); }
+.sc-ricevuta b { font-size: 3.6cqi; color: #17804a; }
+.sc-ricevuta span { color: #6b7080; }
+@keyframes sc-entra { from { opacity: 0; transform: translateY(14cqi) rotate(-4deg) scale(.9); } }
+@keyframes sc-pop { from { opacity: 0; transform: scale(.6); } }
+@keyframes sc-cursore { 0%, 12% { transform: translate(18cqi, 16cqi); opacity: 0; } 25% { opacity: 1; } 42% { transform: translate(-22cqi, -3cqi); } 46% { transform: translate(-22cqi, -3cqi) scale(.82); } 52% { transform: translate(-22cqi, -3cqi); } 70% { transform: translate(-22cqi, -3cqi); opacity: 1; } 85%, 100% { transform: translate(-14cqi, 14cqi); opacity: 0; } }
+@keyframes sc-bottone { 0%, 44% { transform: scale(1); background: #151a2c; } 47% { transform: scale(.94); } 52%, 63% { transform: scale(1); background: #151a2c; } 68%, 100% { background: #17a35a; transform: scale(1); } 66% { transform: scale(1.06); } }
+@keyframes sc-via { 0%, 47% { opacity: 1; transform: none; } 51%, 100% { opacity: 0; transform: translateY(-4cqi); } }
+@keyframes sc-giro { to { rotate: 1turn; } }
+@keyframes sc-giro-vis { 0%, 49% { opacity: 0; } 52%, 63% { opacity: 1; } 66%, 100% { opacity: 0; } }
+@keyframes sc-esito { 0%, 63% { opacity: 0; transform: scale(.4); } 70%, 100% { opacity: 1; transform: none; } }
+@keyframes sc-traccia { to { stroke-dashoffset: 0; } }
+@keyframes sc-ricevuta { from { transform: translateY(22cqi) rotate(4deg); opacity: 0; } }
+
+/* ---- calendario: gli impegni cadono nei giorni ---- */
+.sc-settimana { position: absolute; inset: 8% 6% 8%; display: grid; grid-template-columns: repeat(7, 1fr); grid-template-rows: auto repeat(3, 1fr); gap: 1.4cqi; padding: 3cqi; border-radius: 4cqi; background: rgba(255, 255, 255, .8); backdrop-filter: blur(12px); box-shadow: 0 18px 40px -24px rgba(20, 20, 50, .6); animation: sc-entra .6s var(--molla); }
+.sc-giorno { font: 800 2.7cqi/1 var(--sans); color: #6b7080; text-align: center; padding-bottom: 1cqi; border-bottom: 1px solid #e6e2dc; }
+.sc-impegno { grid-column: calc(var(--col) + 1) / span 2; grid-row: var(--rig); align-self: center; padding: 1.6cqi 2cqi; border-radius: 2cqi; background: var(--accento); color: #fff; font: 700 2.4cqi/1.15 var(--sans); white-space: pre-line; box-shadow: 0 8px 16px -10px rgba(0, 0, 0, .6); animation: sc-cade .75s calc(.5s + var(--i) * .55s) var(--molla); }
+.sc-impegno:nth-of-type(even) { background: #1b2238; }
+.sc-impegno:last-of-type { background: #e8563a; grid-column: 6 / span 2; }
+.sc-timbro { position: absolute; right: 7%; bottom: 6%; display: flex; align-items: center; gap: 1.2cqi; padding: 2cqi 3.4cqi; border-radius: 99px; background: #17a35a; color: #fff; font: 800 3.4cqi/1 var(--sans); box-shadow: 0 10px 20px -10px rgba(0, 0, 0, .6); animation: sc-timbro .6s 3s var(--molla); }
+.sc-timbro .sc-spunta path { animation: sc-traccia .4s 3.3s var(--morbido); }
+@keyframes sc-cade { from { opacity: 0; transform: translateY(-22cqi) rotate(-8deg); } }
+@keyframes sc-timbro { from { opacity: 0; transform: scale(2.2) rotate(-12deg); } }
+
+/* ---- avvisi: telefono con lo schermo bloccato ---- */
+.sc-tel { position: absolute; left: 50%; top: 6%; width: 60cqi; height: 110%; translate: -50% 0; border-radius: 7cqi 7cqi 0 0; border: 1.6cqi solid #151a2c; border-bottom: 0; background: linear-gradient(170deg, color-mix(in srgb, var(--accento) 75%, #0e1430), #0e1430 75%); color: #fff; display: flex; flex-direction: column; align-items: center; padding: 4cqi 3cqi 0; gap: 1.4cqi; animation: sc-sale .7s var(--molla); }
+.sc-ora { font: 300 8.4cqi/1 var(--sans); letter-spacing: -.03em; }
+.sc-data { font-size: 2.8cqi; opacity: .8; margin-bottom: 1cqi; }
+.sc-notifica { width: 100%; display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto; column-gap: 2cqi; padding: 1.6cqi 2.4cqi; border-radius: 3cqi; background: rgba(255, 255, 255, .88); color: #151a2c; font-size: 2.6cqi; box-shadow: 0 10px 18px -12px rgba(0, 0, 0, .7); animation: sc-notifica .6s calc(.7s + var(--i) * .9s) var(--molla); }
+.sc-app { grid-row: span 2; display: grid; place-items: center; width: 6.4cqi; height: 6.4cqi; border-radius: 1.8cqi; background: var(--accento); color: #fff; font: 900 2.2cqi/1 var(--sans); }
+.sc-notifica b { font: 800 2.9cqi/1.2 var(--sans); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sc-adesso { color: #7a7f8f; font-size: 2.3cqi; }
+.sc-pallino { position: absolute; right: 17%; top: 4%; display: grid; width: 8cqi; height: 8cqi; border-radius: 50%; background: #e8363a; color: #fff; font: 900 3.6cqi/8cqi var(--sans); text-align: center; overflow: hidden; box-shadow: 0 6px 14px -6px rgba(232, 54, 58, .8); animation: sc-pop .5s .7s var(--molla); }
+.sc-pallino span { grid-area: 1 / 1; animation: sc-numero 3.2s calc(.7s + var(--i) * .9s) linear; opacity: 0; }
+.sc-pallino span:last-child { animation-name: sc-numero-ultimo; }
+@keyframes sc-sale { from { transform: translateY(40cqi); } }
+@keyframes sc-notifica { from { opacity: 0; transform: translateY(-10cqi) scale(.8); } }
+@keyframes sc-numero { 0% { opacity: 0; transform: translateY(100%); } 6%, 24% { opacity: 1; transform: none; } 30%, 100% { opacity: 0; transform: translateY(-100%); } }
+@keyframes sc-numero-ultimo { 0% { opacity: 0; transform: translateY(100%); } 6%, 100% { opacity: 1; transform: none; } }
+
+/* ---- barre: salgono a molla, la linea le attraversa, il valore salta fuori ---- */
+.sc-testa { position: absolute; left: 7%; top: 8%; right: 7%; display: flex; justify-content: space-between; align-items: baseline; font: 700 3.6cqi/1 var(--sans); color: #4b5163; }
+.scura .sc-testa { color: rgba(255, 255, 255, .75); }
+.sc-valore { font: 900 10cqi/1 var(--sans); letter-spacing: -.04em; color: #17a35a; animation: sc-valore .8s 2.2s var(--molla); }
+.sc-grafico { position: absolute; left: 7%; right: 7%; bottom: 9%; height: 58%; display: flex; align-items: flex-end; gap: 2.4%; }
+.sc-barra { flex: 1; height: calc(var(--h) * 1%); border-radius: 1.6cqi 1.6cqi .6cqi .6cqi; background: linear-gradient(to top, color-mix(in srgb, var(--accento) 55%, #fff), var(--accento)); transform-origin: bottom; animation: sc-barra .8s calc(.15s + var(--i) * .1s) var(--molla); }
+.sc-barra:last-of-type { background: linear-gradient(to top, #6bd59b, #17a35a); }
+.sc-linea { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.sc-linea { animation: sc-svela 1.1s 1.15s var(--morbido); }
+.sc-linea path { fill: none; stroke: #151a2c; stroke-width: 3px; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+@keyframes sc-svela { from { clip-path: inset(-10% 100% -10% 0); } to { clip-path: inset(-10% -2% -10% 0); } }
+.scura .sc-linea path { stroke: #fff; }
+.sc-punto { position: absolute; left: calc(var(--x) * 1%); top: calc(var(--y) * 1%); width: 3.6cqi; height: 3.6cqi; margin: -1.8cqi 0 0 -1.8cqi; border-radius: 50%; background: #fff; box-shadow: 0 0 0 1cqi #17a35a, 0 0 0 3cqi color-mix(in srgb, #17a35a 25%, transparent); animation: sc-pop .5s 2.1s var(--molla); }
+@keyframes sc-barra { from { transform: scaleY(0); } }
+@keyframes sc-valore { from { opacity: 0; transform: translateY(6cqi) scale(.5); } }
+
+/* ---- anello: tre cerchi si chiudono, poi "Tutto in regola" ---- */
+.sc-anello-box { position: absolute; left: 7%; top: 50%; width: 56cqi; aspect-ratio: 1; translate: 0 -50%; }
+.sc-anelli { width: 100%; height: 100%; rotate: -90deg; }
+.sc-anello-fondo { fill: none; stroke: rgba(20, 20, 50, .08); stroke-width: 9; }
+.scura .sc-anello-fondo { stroke: rgba(255, 255, 255, .12); }
+.sc-anello { fill: none; stroke: var(--accento); stroke-width: 9; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; animation: sc-traccia 1.1s calc(.3s + var(--i) * .55s) var(--morbido); }
+.sc-anello:nth-of-type(4) { stroke: #17a35a; } .sc-anello:nth-of-type(6) { stroke: #f0a020; }
+.sc-centro { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: .8cqi; text-align: center; color: #17a35a; font-size: 7cqi; animation: sc-pop .6s 2.3s var(--molla); }
+.sc-centro b { font: 900 2.9cqi/1.1 var(--sans); color: #1b1f2e; max-width: 18cqi; }
+.scura .sc-centro b { color: #fff; }
+.sc-centro .sc-spunta path { animation: sc-traccia .45s 2.5s var(--morbido); }
+.sc-legenda { position: absolute; right: 7%; top: 50%; translate: 0 -50%; list-style: none; margin: 0; padding: 0; display: grid; gap: 2.4cqi; font: 800 3.6cqi/1 var(--sans); color: #1b1f2e; }
+.scura .sc-legenda { color: #fff; }
+.sc-legenda li { display: flex; align-items: center; gap: 2cqi; animation: sc-legenda .5s calc(.9s + var(--i) * .55s) var(--molla); }
+.sc-legenda li::before { content: ""; width: 3cqi; height: 3cqi; border-radius: 50%; background: var(--accento); }
+.sc-legenda li:nth-child(2)::before { background: #17a35a; } .sc-legenda li:nth-child(3)::before { background: #f0a020; }
+@keyframes sc-legenda { from { opacity: 0; transform: translateX(8cqi); } }
+
+/* ---- contatore: numero grande che sale ---- */
+.sc-tipo-contatore { display: grid; align-content: center; justify-items: start; padding: 0 8%; gap: 2cqi; }
+.sc-etichetta { font: 700 3.8cqi/1 var(--sans); color: #4b5163; animation: sc-legenda .5s var(--molla); }
+.scura .sc-etichetta { color: rgba(255, 255, 255, .75); }
+.sc-numero { font: 900 15cqi/1 var(--sans); letter-spacing: -.045em; font-variant-numeric: tabular-nums; color: #1b1f2e; animation: sc-pop .6s var(--molla); }
+.scura .sc-numero { color: #fff; }
+.sc-chip { padding: 1.8cqi 3.2cqi; border-radius: 99px; background: var(--accento); color: #fff; font: 800 3cqi/1 var(--sans); animation: sc-timbro .6s 1.9s var(--molla); }
+
+/* ---- imbuto: i fogli cadono nel vassoio e si contano ---- */
+.sc-vassoio { position: absolute; left: 50%; top: 0; width: 40cqi; height: 62%; translate: -50% 0; }
+.sc-foglio { position: absolute; left: 50%; bottom: 0; width: 17cqi; height: 21cqi; margin-left: calc(-8.5cqi + var(--x) * .4cqi); padding: 3cqi 2.4cqi; border-radius: 1.6cqi; background: #fff; box-shadow: 0 8px 18px -10px rgba(0, 0, 0, .5); display: grid; align-content: start; gap: 1.4cqi; animation: sc-foglio 1.4s calc(.2s + var(--i) * .42s) var(--morbido) both; }
+.sc-foglio i { height: 1.2cqi; border-radius: 1cqi; background: #e2ddd7; }
+.sc-foglio i:first-child { width: 60%; background: var(--accento); }
+.sc-foglio i:last-child { width: 75%; }
+.sc-fondo { position: absolute; left: 12%; right: 12%; bottom: 8%; height: 32%; border-radius: 4cqi; background: rgba(255, 255, 255, .85); backdrop-filter: blur(12px); box-shadow: 0 18px 30px -18px rgba(0, 0, 0, .5), inset 0 0 0 1px rgba(255, 255, 255, .9); display: flex; align-items: center; justify-content: center; gap: 2.4cqi; color: #1b1f2e; z-index: 2; }
+.sc-fondo b { font: 900 11cqi/1 var(--sans); letter-spacing: -.04em; font-variant-numeric: tabular-nums; color: var(--accento); }
+.sc-fondo span { font: 700 3.4cqi/1.15 var(--sans); max-width: 18cqi; }
+@keyframes sc-foglio { 0% { opacity: 0; transform: translateY(-30cqi) rotate(-14deg); } 30% { opacity: 1; } 70% { transform: translateY(12cqi) rotate(calc(var(--x) * .2deg)); opacity: 1; } 100% { transform: translateY(26cqi) scale(.7); opacity: 0; } }
+
+/* ---- accesso: email, password, e si entra nel portale giusto ---- */
+.sc-login { position: absolute; left: 6%; top: 12%; width: 47%; padding: 4.5cqi; border-radius: 4.5cqi; background: rgba(255, 255, 255, .88); backdrop-filter: blur(14px); box-shadow: 0 20px 40px -22px rgba(0, 0, 0, .6); display: grid; gap: 2cqi; color: #1b1f2e; z-index: 2; animation: sc-entra .6s var(--molla); }
+.sc-login-t { font: 900 4.4cqi/1 var(--sans); letter-spacing: -.02em; }
+.sc-campo { display: block; height: 7.4cqi; padding: 0 2.4cqi; border-radius: 2cqi; background: #f1ede8; font: 600 2.6cqi/7.4cqi var(--sans); white-space: nowrap; overflow: hidden; color: #2a2f40; }
+.sc-email::after { content: ""; display: inline-block; width: .3cqi; height: 3.4cqi; margin-left: .3cqi; vertical-align: -.6cqi; background: #2a2f40; animation: sc-lampeggia .8s steps(1) infinite; }
+.sc-pw { letter-spacing: .3em; animation: sc-legenda .35s 1.8s var(--morbido); }
+.sc-login .sc-bottone { height: 8cqi; margin-top: .5cqi; font-size: 3cqi; }
+.sc-portale { --pa: #12a866; --pf: #1f3a5f; position: absolute; right: 5%; top: 18%; width: 38%; height: 64%; padding: 4cqi; border-radius: 4.5cqi; background: var(--pf); color: #fff; display: grid; align-content: end; gap: 1cqi; box-shadow: 0 24px 44px -20px rgba(0, 0, 0, .7); overflow: hidden; animation: sc-portale .8s 3.05s var(--molla); }
+.sc-portale::before { content: ""; position: absolute; right: -10cqi; top: -10cqi; width: 30cqi; height: 30cqi; border-radius: 50%; background: var(--pa); opacity: .9; }
+.sc-portale span { position: relative; font-size: 2.6cqi; opacity: .8; }
+.sc-portale b { position: relative; font: 900 5.4cqi/1.02 var(--sans); letter-spacing: -.03em; color: var(--pa); }
+@keyframes sc-lampeggia { 50% { opacity: 0; } }
+@keyframes sc-portale { from { opacity: 0; transform: translateX(-30cqi) scale(.6) rotate(-6deg); } }
+
+/* scene accanto a un testo su due colonne */
+.con-scena { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 440px); gap: clamp(28px, 5vw, 72px); align-items: center; }
+.con-scena .scena { margin-top: 0; width: 100%; }
+.scena-titolo { margin-top: 12px; font-size: .82rem; color: var(--testo-2); text-align: center; }
+.scura .scena-titolo { color: var(--su-scuro-3); }
+@media (max-width: 900px) { .con-scena { grid-template-columns: 1fr; } .scena { max-width: 520px; } }
+
+/* righe di tre scene con didascalia numerata, come le slide del carosello */
+.scene-riga { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 2vw, 24px); margin: clamp(36px, 5vw, 56px) 0 8px; }
+.scena-cella { margin: 0; }
+.scena-cella .scena { margin: 0; max-width: none; }
+.scena-cella figcaption { display: flex; align-items: baseline; gap: 10px; margin-top: 14px; font-size: 1rem; color: var(--testo-2); }
+.scena-cella figcaption span { font: 800 .78rem/1 var(--sans); color: var(--accento); letter-spacing: .06em; }
+.scena-cella figcaption b { color: var(--testo); }
+@media (max-width: 900px) { .scene-riga { grid-template-columns: 1fr; max-width: 520px; } }
+
+/* un solo accesso: testo a sinistra, la scena a destra */
+.fascia-accessi.scura { padding: clamp(40px, 5vw, 64px) 0; }
+.fascia-accessi .con-scena { display: grid; }
+.accessi-testo { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+.accessi-testo p { flex-basis: 100%; margin-bottom: 8px; font-size: 1.4rem; }
+.accessi-testo p span { max-width: 52ch; margin-top: 8px; font-size: 1rem; line-height: 1.5; }
+.accessi-testo .pillola:not(.pillola-chiara) { background: var(--arancio); color: var(--nero); box-shadow: none; }
+.accessi-testo .pillola:not(.pillola-chiara):hover { background: #f47c50; }
