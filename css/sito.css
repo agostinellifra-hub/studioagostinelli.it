@@ -688,20 +688,20 @@ b .rullo-vis { display: inline-block; line-height: 1.1; white-space: nowrap; }
 /* Adesivi nella sezione «Per chi lavoriamo» */
 .servizi-testa { display: grid; grid-template-columns: 1fr; gap: clamp(28px, 4vw, 44px); margin-bottom: clamp(32px, 5vw, 56px); }
 .servizi-testa .titolone { margin-bottom: 0; }
-.adesivi { list-style: none; margin: 0; padding: 6px 0 0; display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 18px 16px; }
-.adesivi li { display: inline-flex; align-items: center; gap: 9px; padding: 11px 20px 11px 15px; border: 4px solid #fff; border-radius: 999px; font: 800 1.02rem/1 var(--sans); color: #fff; white-space: nowrap; box-shadow: 0 10px 20px -10px rgba(0,0,0,.6); transform: rotate(var(--r, 0deg)); transition: transform .25s cubic-bezier(.3,1.6,.5,1); }
-.adesivi li span { font-size: 1.35rem; line-height: 1; }
-.adesivi li:hover { transform: rotate(0deg) scale(1.08); }
-.adesivi .ad-1 { --r: -6deg; background: #2a9d8f; }
-.adesivi .ad-2 { --r: 5deg;  background: var(--arancio); }
-.adesivi .ad-3 { --r: -3deg; background: #e9b949; color: #241b17; }
-.adesivi .ad-4 { --r: 7deg;  background: #4a6fa5; }
-.adesivi .ad-5 { --r: -7deg; background: #5b8def; }
-.adesivi .ad-6 { --r: 4deg;  background: #8e6bbf; }
-.adesivi .ad-7 { --r: -4deg; background: #d9562a; }
-.adesivi .ad-8 { --r: 6deg;  background: #3f8a5a; }
-@media (max-width: 980px) { .servizi-testa { grid-template-columns: 1fr; } .adesivi { justify-content: flex-start; } }
-@media (max-width: 640px) { .adesivi { gap: 12px 10px; } .adesivi li { font-size: .86rem; padding: 8px 14px 8px 11px; border-width: 3px; } .adesivi li span { font-size: 1.1rem; } }
+.bollini { list-style: none; margin: 0; padding: 6px 0 0; display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 18px 16px; }
+.bollini li { display: inline-flex; align-items: center; gap: 9px; padding: 11px 20px 11px 15px; border: 4px solid #fff; border-radius: 999px; font: 800 1.02rem/1 var(--sans); color: #fff; white-space: nowrap; box-shadow: 0 10px 20px -10px rgba(0,0,0,.6); transform: rotate(var(--r, 0deg)); transition: transform .25s cubic-bezier(.3,1.6,.5,1); }
+.bollini li span { font-size: 1.35rem; line-height: 1; }
+.bollini li:hover { transform: rotate(0deg) scale(1.08); }
+.bollini .tag-1 { --r: -6deg; background: #2a9d8f; }
+.bollini .tag-2 { --r: 5deg;  background: var(--arancio); }
+.bollini .tag-3 { --r: -3deg; background: #e9b949; color: #241b17; }
+.bollini .tag-4 { --r: 7deg;  background: #4a6fa5; }
+.bollini .tag-5 { --r: -7deg; background: #5b8def; }
+.bollini .tag-6 { --r: 4deg;  background: #8e6bbf; }
+.bollini .tag-7 { --r: -4deg; background: #d9562a; }
+.bollini .tag-8 { --r: 6deg;  background: #3f8a5a; }
+@media (max-width: 980px) { .servizi-testa { grid-template-columns: 1fr; } .bollini { justify-content: flex-start; } }
+@media (max-width: 640px) { .bollini { gap: 12px 10px; } .bollini li { font-size: .86rem; padding: 8px 14px 8px 11px; border-width: 3px; } .bollini li span { font-size: 1.1rem; } }
 
 /* Fili delle cornici: su schermo largo partono dal bordo della fascia scura sopra */
 @media (min-width: 981px) {
